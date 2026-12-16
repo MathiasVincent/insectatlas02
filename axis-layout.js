@@ -26,5 +26,11 @@ function computeXYLayout(data,assessments,width,height){
  }
  return {entries,width};
 }
-const api={computeXYLayout,computeAxisLayout,expandHoveredEntry,heightFactors};if(typeof module==='object'&&module.exports)module.exports=api;else root.ATLAS_AXIS_LAYOUT=api;
+function computeAudienceLayout(data,assessments,width,height,groupFor){
+ const groups=['Children','Families','Nature enthusiasts','General public','Other audiences'],pad=26,columns=Math.max(4,Math.floor((width-pad*2)/66)),entries=[];
+ groups.forEach((group,index)=>{const members=data.filter(d=>groupFor(d)===group).sort((a,b)=>a.number-b.number),rows=Math.max(1,Math.ceil(members.length/columns)),bandH=height/groups.length,tileH=Math.max(8,Math.min(50,(bandH-30)/rows-3));
+ members.forEach((d,i)=>{const a=assessments[d.id],cellW=(width-pad*2)/columns,w=Math.min(tileH*a.aspect,cellW-8),h=w/a.aspect;entries.push({id:d.id,x:pad+(i%columns+.5)*cellW-w/2,y:index*bandH+25+Math.floor(i/columns)*(tileH+3),width:w,height:h,effort:a.effort,audienceGroup:group});});
+ });return {entries,width};
+}
+const api={computeXYLayout,computeAudienceLayout,computeAxisLayout,expandHoveredEntry,heightFactors};if(typeof module==='object'&&module.exports)module.exports=api;else root.ATLAS_AXIS_LAYOUT=api;
 })(typeof window==='undefined'?this:window);

@@ -142,3 +142,11 @@ body:not(.effects-enabled) #source-frost{transition:none}
 
 .layout-controls{left:2.77778%;top:140px;bottom:auto;z-index:52}.layout-controls button{min-height:28px;padding:6px 10px;background:#fff;color:#111}.layout-controls button[aria-pressed=true]{background:var(--green)}
 @media(max-width:760px){.layout-controls{left:16px;top:205px;bottom:auto}#atlas{top:250px}}
+
+/* Audience view: categorical rows; horizontal spacing carries no variable. */
+.layout-audience #axis-x,.layout-audience #axis-y{display:none}
+#audience-guides{position:absolute;inset:0;pointer-events:none}
+.audience-band{position:absolute;left:0;right:0;border-top:1px solid #d5d5d5;background:rgba(225,225,225,.09)}
+.audience-band:nth-child(even){background:rgba(225,225,225,.2)}
+.audience-band span{position:absolute;top:3px;left:4px;background:#d7d7d7;color:#fff;padding:1px 3px;line-height:14px}
+.layout-audience .source-thumb{z-index:7}

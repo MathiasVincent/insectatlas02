@@ -66,10 +66,14 @@ for(const d of data){
 }
 atlas.addEventListener('scroll',()=>{if(hoveredEntry)endEntryHover();},{passive:true});
 const axis=$('axis-x');
+const audienceGroups=['Children','Families','Nature enthusiasts','General public','Other audiences'];
+const audienceGroup=d=>audienceGroups.find(group=>group!=='Other audiences'&&d.audience.includes(group))||'Other audiences';
+$('audience-guides').innerHTML=audienceGroups.map((group,i)=>`<div class="audience-band" style="top:${i*20}%;height:20%"><span>${group.toUpperCase()}</span></div>`).join('');
 $('xy-guides').innerHTML=[3,2,1,0].map((level,i)=>`<div class="xy-guide" style="top:${10+i*22}%"><span>${entry[level]}</span></div>`).join('');
-function setLayoutMode(mode){endEntryHover();close();closeMenus();layoutMode=mode;zoomMode='fit';zoom=1;atlas.scrollLeft=0;document.body.classList.toggle('layout-xy',mode==='xy');$('axis-y').hidden=mode!=='xy';$('xy-guides').hidden=mode!=='xy';$('layout-x').setAttribute('aria-pressed',String(mode==='x'));$('layout-xy').setAttribute('aria-pressed',String(mode==='xy'));atlas.setAttribute('aria-label',mode==='xy'?'Insect atlas. Horizontal: interpreted primary intention. Vertical: prior biological knowledge required.':'Insect atlas. One horizontal axis ordered by interpreted primary intention.');layout();}
+function setLayoutMode(mode){endEntryHover();close();closeMenus();layoutMode=mode;zoomMode='fit';zoom=1;atlas.scrollLeft=0;document.body.classList.toggle('layout-xy',mode==='xy');document.body.classList.toggle('layout-audience',mode==='audience');$('axis-y').hidden=mode!=='xy';$('xy-guides').hidden=mode!=='xy';$('audience-guides').hidden=mode!=='audience';axis.hidden=mode==='audience';for(const name of ['x','xy','audience'])$('layout-'+name).setAttribute('aria-pressed',String(mode===name));atlas.setAttribute('aria-label',mode==='audience'?'Insect atlas grouped into horizontal audience bands. Horizontal position has no meaning.':mode==='xy'?'Insect atlas. Horizontal: interpreted primary intention. Vertical: prior biological knowledge required.':'Insect atlas. One horizontal axis ordered by interpreted primary intention.');layout();}
 $('layout-x').addEventListener('click',()=>setLayoutMode('x'));
 $('layout-xy').addEventListener('click',()=>setLayoutMode('xy'));
+$('layout-audience').addEventListener('click',()=>setLayoutMode('audience'));
 
 function changeZoom(factor){
  endEntryHover();close();const viewport=atlas.clientWidth||innerWidth*.9444444,anchor=((atlas.scrollLeft||0)+viewport/2)/zoom;
@@ -85,23 +89,23 @@ function layout(){
  const height=atlas.clientHeight||innerHeight*.65,baseline=height*(layoutMode==='xy'?.5:axisFraction);
  const maximum=Math.max(90,Math.min(260,(baseline-30)*.68));
  const viewport=atlas.clientWidth||innerWidth*.9444444;
- const positions=layoutMode==='xy'?window.ATLAS_AXIS_LAYOUT.computeXYLayout(data,assessments,Math.max(viewport,1000),height):window.ATLAS_AXIS_LAYOUT.computeAxisLayout(data,assessments,maximum);
+ const positions=layoutMode==='xy'?window.ATLAS_AXIS_LAYOUT.computeXYLayout(data,assessments,Math.max(viewport,1000),height):layoutMode==='audience'?window.ATLAS_AXIS_LAYOUT.computeAudienceLayout(data,assessments,Math.max(viewport,1000),height,audienceGroup):window.ATLAS_AXIS_LAYOUT.computeAxisLayout(data,assessments,maximum);
  fitZoom=Math.min(1,(viewport-2)/positions.width);
  if(zoomMode==='fit')zoom=fitZoom;else zoom=Math.max(fitZoom,Math.min(3,zoom));
  let displayEntries=positions.entries.map(p=>({...p,x:p.x*zoom,height:p.height*zoom,width:p.width*zoom}));
- const expansion=layoutMode==='xy'?{entries:displayEntries.map(p=>p.id===hoveredEntry?{...p,width:p.width*Math.max(1,Math.min(180,height*.3)/p.height),height:Math.max(p.height,Math.min(180,height*.3))}:p),extraWidth:0}:window.ATLAS_AXIS_LAYOUT.expandHoveredEntry(displayEntries,hoveredEntry,180,Math.max(70,baseline-16));displayEntries=expansion.entries;
+ const expansion=layoutMode!=='x'?{entries:displayEntries.map(p=>p.id===hoveredEntry?{...p,width:p.width*Math.max(1,Math.min(180,height*.3)/p.height),height:Math.max(p.height,Math.min(180,height*.3))}:p),extraWidth:0}:window.ATLAS_AXIS_LAYOUT.expandHoveredEntry(displayEntries,hoveredEntry,180,Math.max(70,baseline-16));displayEntries=expansion.entries;
  world.style.width=Math.max(viewport,positions.width*zoom+expansion.extraWidth)+'px';
  buttons.forEach((b,id)=>b.classList.toggle('is-expanded',id===hoveredEntry));
  $('zoom-level').textContent=(zoomMode==='fit'?'FIT · ':'')+Math.round(zoom*100)+'%';$('zoom-fit').setAttribute('aria-pressed',String(zoomMode==='fit'));$('zoom-out').disabled=zoom<=fitZoom*1.001;$('zoom-in').disabled=zoom>=3;
  $('axis-y').style.left=Math.max(viewport,positions.width*zoom)/2+'px';axis.style.top=baseline+'px';axis.setAttribute('aria-valuenow',Math.round(axisFraction*100));
- for(const p of displayEntries){const b=buttons.get(p.id);Object.assign(b.style,{left:p.x+'px',top:(layoutMode==='xy'?Math.max(12,Math.min(height-p.height-8,p.y)):baseline-p.height)+'px',width:p.width+'px',height:p.height+'px'});}
+ for(const p of displayEntries){const b=buttons.get(p.id);Object.assign(b.style,{left:p.x+'px',top:(layoutMode!=='x'?Math.max(12,Math.min(height-p.height-8,p.y)):baseline-p.height)+'px',width:p.width+'px',height:p.height+'px'});}
  $('axis-visible-count').textContent=[...buttons.values()].filter(b=>!b.hidden).length+' / '+data.length+' entries';
  const tooltip=$('entry-hover-tooltip'),hoverPosition=displayEntries.find(p=>p.id===hoveredEntry);
  tooltip.hidden=!hoverPosition;
  if(hoverPosition){const d=byId.get(hoveredEntry),level=assessments[hoveredEntry].effort,bounds=atlas.getBoundingClientRect();
  tooltip.innerHTML=`<span class="entry-tooltip-label">ENTRY LEVEL ${level}/6 — ${esc(effortLabels[level-1])}</span><p>${esc(d.id)} · ${esc(d.title)}</p><p>${esc(levelDefinitions[level-1])}</p>`;
  tooltip.style.left=Math.max(16,Math.min(innerWidth-296,bounds.left+hoverPosition.x-(atlas.scrollLeft||0)+hoverPosition.width/2-140))+'px';
- tooltip.style.top=Math.max(110,Math.min(innerHeight-140,bounds.top+(layoutMode==='xy'?hoverPosition.y:baseline-hoverPosition.height)-105))+'px';
+ tooltip.style.top=Math.max(110,Math.min(innerHeight-140,bounds.top+(layoutMode!=='x'?hoverPosition.y:baseline-hoverPosition.height)-105))+'px';
  }
  if(active)placePanel();
 }

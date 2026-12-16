@@ -1,0 +1,992 @@
+[
+  {
+    "case_id": "INS-0001",
+    "x_indgang": 12,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Navngivning og fund er den primære indgang; foto og lokal opdagelse støtter den.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0002",
+    "x_indgang": 10,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Indsendelse og artsbestemmelse er bærende; funktionen kræver ikke ekspertviden for at indsende.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0003",
+    "x_indgang": 20,
+    "x_gruppe": 1,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på lokal relevans, handling. Kortet kan undersøges uden biologisk forhåndsviden; konkret havearbejde er et efterfølgende trin.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0004",
+    "x_indgang": 65,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på personlig relation, talerør. Ingen ekspertviden er et udtrykkeligt forhåndskrav; det er ambassadørrollen, der vurderes som vedvarende deltagelse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0005",
+    "x_indgang": 80,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på sansning, fortælling. Beskrivelsen nævner øvelser; det gemte publikumsfoto viser ikke deres forløb.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0006",
+    "x_indgang": 76,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "En personlig naturfortælling inviterer ind, selv om bogen rummer artsviden.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0007",
+    "x_indgang": 40,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på samling, tegning, egen opdagelse. Egne noter og observationer gør brugen aktiv; den gemte forside viser ikke udfyldte sider.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0008",
+    "x_indgang": 88,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på humor, stemme, personliggørelse. Lav udadrettet deltagelse under lytning siger intet om refleksion eller følelsesmæssigt engagement.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0009",
+    "x_indgang": 15,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på opdagelse, deltagelse, forskning. Forløbet retter sig mod elever og giver instruktion; forskernes efterfølgende analyse er en særskilt aktivitet.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0010",
+    "x_indgang": 12,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på registrering, indsamling, fællesskab. Den vurderede aktivitet er at indsende et fund; eksperternes artsvalidering er en anden opgave.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0011",
+    "x_indgang": 82,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på karakterer, omsorg, handling. Scoren gælder at se programmet. Kampagnens eventuelle praktiske aktiviteter kan have højere deltagelse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0012",
+    "x_indgang": 5,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 3,
+    "begrundelse": "Den registrerede indgang lægger især vægt på systematik, bevaring, samling. Vurderingen gælder faglig brug af samlingen. Den må ikke overføres til et almindeligt museumsbesøgs adgangskrav.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0013",
+    "x_indgang": 96,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på ornament, farve, opdagelse. Visuel opdagelse kræver ikke artskendskab; konkret insektdetalje er ikke synlig i det gemte helhedsfoto.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0014",
+    "x_indgang": 94,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Forstørrelse, farve og overflade er den umiddelbare indgang; artsviden er ikke nødvendig for at se billederne.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0015",
+    "x_indgang": 92,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på forstørrelse, lokal historie, skønhed. Fotografiets detaljer kan være umiddelbart tilgængelige uden at beskueren kender arten.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0016",
+    "x_indgang": 86,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på skaben, materialer, fællesskab. Scoren gælder at fremstille figurer, ikke blot at se projektets udstilling.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0017",
+    "x_indgang": 95,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Sprog, metafor og eksistens er indgangen; biologisk forhåndsviden er adskilt fra litterær fordybelse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0018",
+    "x_indgang": 96,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på humor, karakter, bevægelse. Billedbogens figurer og fortælling vurderes som en indgang uden biologiske forkundskaber.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0019",
+    "x_indgang": 94,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på stemme, fortælling, personliggørelse. Lyd er værkets format; den indsamlede forside er et separat visuelt materiale.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0020",
+    "x_indgang": 78,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Byggeriets form og detaljer inviterer ind. Modellerne er også genkendelige insekter.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0021",
+    "x_indgang": 45,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på genkendelse, farve, fortælling. Ledsagetekstens naturfakta er belæg; den gemte thumbnail dokumenterer ikke hele klippets indhold.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0022",
+    "x_indgang": 45,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på hverdagsmøde, anderledeshed. Ledsagetekstens naturfakta er belæg; den gemte thumbnail dokumenterer ikke hele klippets indhold.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0023",
+    "x_indgang": 48,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på økologisk relation, overset art. Ledsagetekstens naturfakta er belæg; den gemte thumbnail dokumenterer ikke hele klippets indhold.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0024",
+    "x_indgang": 65,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på rebus, leg, genkendelse. Artsrebusser og genkendelse inviterer til valg og sammenligning; de enkelte delmaterialer kan adskille sig.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0025",
+    "x_indgang": 57,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på hverdagssted, omsorg, handling. Scoren gælder at følge opfordringen i haven. At læse kampagnesiden alene har lav deltagelse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0026",
+    "x_indgang": 62,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på nærhed, blomster, hverdagssted. Scoren gælder vejledning og planlægning, ikke en antagelse om gennemført anlægsarbejde.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0027",
+    "x_indgang": 12,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på fælles forskning, indsamling. Der gives en metode, men løbende indsamling eller overvågning kræver praktisk indsats; udstyrskrav er særskilte.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0028",
+    "x_indgang": 28,
+    "x_gruppe": 1,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på problemgenkendelse, kontrol, fjernelse. Mødet udspringer af et insektproblem. Rådenes virkning og sikkerhed er ikke vurderet i atlaset.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0029",
+    "x_indgang": 20,
+    "x_gruppe": 1,
+    "y_biologisk_forhaandsviden": 1,
+    "begrundelse": "Den registrerede indgang lægger især vægt på nytte, cirkularitet, teknologi. Den beskrevne proteinproduktion kan kræve begrebskendskab. Læsning af siden er ikke deltagelse i opdræt.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0030",
+    "x_indgang": 92,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på skala, dagligt liv, fortælling. Scoren gælder visning af filmen; den tidligere indsamlede snegl er ikke et insekt.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0031",
+    "x_indgang": 96,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "En menneskeliggjort figur og fortælling er indgangen, ikke sikker artsbestemmelse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0032",
+    "x_indgang": 97,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på fortælling, personliggørelse, bevægelse. Fiktive figurer er ikke sikre artsbestemmelser. Vurderingen gælder formidlingsgreb og ikke en gennemset sceneanalyse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0033",
+    "x_indgang": 94,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på heltefortælling, forvandling, identifikation. Insektmotivet kan bæres af mennesker og superkræfter; det kræver ikke biologisk forkundskab.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0034",
+    "x_indgang": 96,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på cirkus, humor, fortælling. Fiktive figurer er ikke sikre artsbestemmelser. Vurderingen gælder formidlingsgreb og ikke en gennemset sceneanalyse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0035",
+    "x_indgang": 94,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på humor, skala, blanding af animation og natur. Fiktive figurer er ikke sikre artsbestemmelser. Vurderingen gælder formidlingsgreb og ikke en gennemset sceneanalyse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0036",
+    "x_indgang": 97,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på krop, musik, fortælling. At se en forestilling har lav udadrettet deltagelse; skuespillernes aktivitet scores ikke som publikums.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0037",
+    "x_indgang": 91,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på fantasi, illustration, fortælling. Billedbogens figurer og fortælling vurderes som en indgang uden biologiske forkundskaber.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0038",
+    "x_indgang": 97,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på skala, humor, personliggørelse. Fiktive figurer er ikke sikre artsbestemmelser. Vurderingen gælder formidlingsgreb og ikke en gennemset sceneanalyse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0039",
+    "x_indgang": 95,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på personliggørelse, samfund, fortælling. Fiktive figurer er ikke sikre artsbestemmelser. Vurderingen gælder formidlingsgreb og ikke en gennemset sceneanalyse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0040",
+    "x_indgang": 94,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på humor, arbejdsliv, personliggørelse. Fiktive figurer er ikke sikre artsbestemmelser. Vurderingen gælder formidlingsgreb og ikke en gennemset sceneanalyse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0041",
+    "x_indgang": 70,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på nærbilleder, teknologi, fortælling. Fakta formidles gennem fortælling og billeder; seeren forventes ikke at være biolog.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0042",
+    "x_indgang": 74,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på livsforløb, fortælling, bevægelse. Ledsagetekstens naturfakta er belæg; den gemte thumbnail dokumenterer ikke hele klippets indhold.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0043",
+    "x_indgang": 96,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på udforskning, fantasi, stemning. Spilfærdighed og eventuel spiladgang er adskilt fra biologisk forhåndsviden.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0044",
+    "x_indgang": 94,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på rollespil, eventyr, personliggørelse. Spilfærdighed og eventuel spiladgang er adskilt fra biologisk forhåndsviden.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0045",
+    "x_indgang": 58,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Spil og indsamling kombinerer fortælling med navngivning; derfor ligger kilden mellem indgangene.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0046",
+    "x_indgang": 84,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på tid, familiefortælling, tab. Læsetid og komplekse fortællinger kodes særskilt fra biologiske forkundskaber.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0047",
+    "x_indgang": 96,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den litterære forvandling og fremmedhed er indgangen; præcis art er ikke et krav.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0048",
+    "x_indgang": 92,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på personliggørelse, rejse, satire. Den valgte PDF dokumenterer teksten; ingen illustration eller bestemt fysisk udgave forudsættes.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0049",
+    "x_indgang": 92,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på taktilitet, forvandling, farve. Scoren omfatter bogens beskrevne huller og fingerleg; det pædagogiske efterforløb kan kræve mere handling.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0050",
+    "x_indgang": 95,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på arbejdsliv, anderledeshed, forvandling. Billedbog betyder ikke automatisk kun børn. Ingen bestemt alder er fastlagt for denne post.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0051",
+    "x_indgang": 73,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på baghaven, fortælling, eksistens. Formidlende naturbog: læsetid og interesse er ikke det samme som biologisk forhåndsviden; indre engagement scores ikke.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0052",
+    "x_indgang": 73,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på personlig fortælling, humor, forskning. Formidlende naturbog: læsetid og interesse er ikke det samme som biologisk forhåndsviden; indre engagement scores ikke.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0053",
+    "x_indgang": 54,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på tab, fakta, handling. Formidlende naturbog: læsetid og interesse er ikke det samme som biologisk forhåndsviden; indre engagement scores ikke.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0054",
+    "x_indgang": 62,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på mærkelige egenskaber, nytte, fortælling. Formidlende naturbog: læsetid og interesse er ikke det samme som biologisk forhåndsviden; indre engagement scores ikke.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0055",
+    "x_indgang": 72,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på mærkelige egenskaber, humor, nytte. Kilden beskriver en introducerende fagbog. Dens faktuelle grundighed er ikke et adgangskrav.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0056",
+    "x_indgang": 40,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på foto, størrelse, fakta. Alderen og letlæsningsformatet fremgår af den registrerede bibliografiske beskrivelse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0057",
+    "x_indgang": 38,
+    "x_gruppe": 1,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på bygning, levested, handling. Scoren gælder brug af vejledningen. At bygge og vedligeholde hotellet er en mere aktiv delbrug.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0058",
+    "x_indgang": 10,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 1,
+    "begrundelse": "Den registrerede indgang lægger især vægt på systematik, identifikation, overblik. Opslag kræver lidt interesse og sammenligning, men artskendskab kan opbygges undervejs.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0059",
+    "x_indgang": 18,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 1,
+    "begrundelse": "Den registrerede indgang lægger især vægt på systematik, artsrigdom, identifikation. Opslag kræver lidt interesse og sammenligning, men artskendskab kan opbygges undervejs.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0060",
+    "x_indgang": 32,
+    "x_gruppe": 1,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Placeringen bygger på bibliotekets bogbeskrivelse; det rigtige danske bogomslag mangler stadig.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0061",
+    "x_indgang": 40,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på adfærd, forvandling, fakta. Klassetrin er dokumenteret i kildebeskrivelsen; biologisk viden er ikke et særskilt startkrav.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0062",
+    "x_indgang": 62,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på skønhed, hverdagssted, handling. Forlaget henvender sig både til begyndere og erfarne; gennemført havearbejde er ikke forudsat.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0063",
+    "x_indgang": 36,
+    "x_gruppe": 1,
+    "y_biologisk_forhaandsviden": 1,
+    "begrundelse": "Den registrerede indgang lægger især vægt på livshistorie, viden, opdagelse. En faglig interesse vurderes relevant; udgivelsen er ikke kodet som en specialistartikel.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0064",
+    "x_indgang": 78,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på leg, nærhed, sansning. Scoren gælder de beskrevne praktiske aktiviteter, ikke blot projektets hjemmeside.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0065",
+    "x_indgang": 70,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på årstider, tegning, sansning. Scoren gælder de beskrevne praktiske aktiviteter, ikke blot projektets hjemmeside.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0066",
+    "x_indgang": 42,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på bygning, undersøgelse, fortælling. Lektionsplanens spørgsmål og byggeopgave giver en indgang uden særligt biologisk kendskab.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0067",
+    "x_indgang": 55,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på gennemsigtighed, nærstudium, egen opdagelse. Scoren gælder at bruge observationsboksen; en netbutiks produktvisning er et andet møde.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0068",
+    "x_indgang": 92,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på nærhed, farve, forvandling. Dyrene kan opleves uden artskendskab. Billet, sæson og aktuel adgang er ikke undersøgt.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0069",
+    "x_indgang": 58,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på hverdagssted, blomster, handling. Scoren gælder forbipasserendes møde; anlæggets etablering og pleje er andre aktiviteter.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0070",
+    "x_indgang": 43,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på lokalitet, opdagelse, bekymring. Artiklen kan læses uden at udføre en efterfølgende handling. Målgruppe er et vurderet læserbud.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0071",
+    "x_indgang": 50,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på levested, egen opdagelse, lokalitet. Scoren gælder den foreslåede udflugt og smådyrsundersøgelse, ikke kun læsning af websiden.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0072",
+    "x_indgang": 50,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på illustration, levested, handling. De viste tegninger kobler bestemte dyr til levesteder; anvendelse i undervisning er et vurderet forslag.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0073",
+    "x_indgang": 8,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 3,
+    "begrundelse": "Vurderingen gælder faglig brug af samlingen. Den er ikke en påstand om almindelige museumsbesøgendes adgangskrav.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0074",
+    "x_indgang": 74,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Smagning, illustration og udfordring inviterer ind; historisk hæfte, ikke dokumentation for et aktuelt menukort.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0075",
+    "x_indgang": 54,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på opdræt, undersøgelse, smag. Melorme dyrkes og undersøges over tid; det sanselige er en beskrevet mulighed, ikke en målt elevreaktion.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0076",
+    "x_indgang": 45,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på honning, deltagelse, læring. Scoren gælder de foreslåede aktiviteter; biavl over en sæson er mere krævende end denne indgangsside.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0077",
+    "x_indgang": 12,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 1,
+    "begrundelse": "Den registrerede indgang lægger især vægt på navngivning, fortrolighed, viden. Artiklen kan læses uden at udføre en efterfølgende handling. Målgruppe er et vurderet læserbud.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0078",
+    "x_indgang": 10,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 1,
+    "begrundelse": "Den registrerede indgang lægger især vægt på gentagelse, registrering, fælles forskning. Der gives en metode, men løbende indsamling eller overvågning kræver praktisk indsats; udstyrskrav er særskilte.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0079",
+    "x_indgang": 12,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 1,
+    "begrundelse": "Den registrerede indgang lægger især vægt på farve, identifikation, sammenligning. Navne, farvevalg og sammenligning støtter identifikation; det er ikke et krav at kende alle arter i forvejen.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0080",
+    "x_indgang": 14,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på billedgenkendelse, egen opdagelse, samling. Billedgenkendelse og vejledning sænker startkravet; validering af vanskelige arter kan kræve mere viden.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0081",
+    "x_indgang": 45,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Kampagnen kombinerer viden om tilbagegang med bekymring og opfordring til handling.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0082",
+    "x_indgang": 84,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på forenkling, genkendelse, identitet. Logoet kan mødes uden at opsøge artsviden; faktisk eksponering og genkendelse er ikke målt.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0083",
+    "x_indgang": 84,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på håndarbejde, årstid, omsorg. Scoren gælder håndarbejdet. Fortællingen om naturbeskyttelse er en supplerende indramning.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0084",
+    "x_indgang": 55,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på arbejdssted, handling, identitet. Scoren gælder deltagelse som partner og omlægning af arealer; forbipasserendes møde med skiltet er mindre aktivt.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0085",
+    "x_indgang": 40,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på sæson, foto, genkendelse. Artiklen kan læses uden at udføre en efterfølgende handling. Målgruppe er et vurderet læserbud.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0086",
+    "x_indgang": 50,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Systematisk artsopstilling og farver er begge tydelige. Midten betyder to indgange, ikke svag interesse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0087",
+    "x_indgang": 58,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på spil, sammenligning, illustration. Regler og præcis aldersgruppe er ikke gennemgået; scoren gælder at spille, ikke bestemte mekanikker.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0088",
+    "x_indgang": 73,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på komposition, farve, gentagelse. Den æstetiske opstilling kan mødes uden at kende arterne; videnskabelig brug er ikke forudsat.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0089",
+    "x_indgang": 95,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på eventyr, sted, illustration. Fortællende og dekorativ brug; ikke en artsguide, selv om motivet kan ligne et bestemt insekt.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0090",
+    "x_indgang": 92,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på form, materiale, omsorg. Vurderingen gælder det viste metalværk, ikke biologisk korrekt artsbestemmelse af hele serien.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0091",
+    "x_indgang": 95,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på materiale, dekoration, skønhed. At eje eller bruge genstanden kræver ikke biologisk viden. Historisk attribution er ikke verificeret.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0092",
+    "x_indgang": 92,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på bevægelse, efterligning, mekanik. Bevægelse antydes af objekttitlen. Betjening, funktion og oprindelig målgruppe må ikke antages uden belæg.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0093",
+    "x_indgang": 74,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Bevarede insekter ordnes systematisk, men komposition og farve er den dominerende invitation.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0094",
+    "x_indgang": 86,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på forstørrelse, portræt, tab. Fotografiets detaljer kan være umiddelbart tilgængelige uden at beskueren kender arten.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0095",
+    "x_indgang": 68,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på kulturhistorie, smykke, fortælling. Artiklen kan læses uden at udføre en efterfølgende handling. Målgruppe er et vurderet læserbud.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0096",
+    "x_indgang": 95,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på efterligning, materiale, overraskelse. Insektformen bruges som et tilbehør. Pris og oplevet luksus er ikke kodet uden separat undersøgelse.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0097",
+    "x_indgang": 90,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på bygning, farve, bevægelse. Scoren gælder byggeriet; den færdige model kan derefter fungere som pynt eller opbevaring.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0098",
+    "x_indgang": 88,
+    "x_gruppe": 4,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på bygning, silhuet, hverdagsbrug. Scoren gælder byggeriet; den færdige model kan derefter fungere som pynt eller opbevaring.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0099",
+    "x_indgang": 32,
+    "x_gruppe": 1,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Produktet inviterer til at genkende og kontrollere et problem. Placeringen siger ikke, at det skaber positiv fascination.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0100",
+    "x_indgang": 32,
+    "x_gruppe": 1,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på genkendelse, stik, undgåelse. Mødet udspringer af et insektproblem. Rådenes virkning og sikkerhed er ikke vurderet i atlaset.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0101",
+    "x_indgang": 26,
+    "x_gruppe": 1,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på fjernelse, kontrol, produktløfte. Det er produktets inviterede handling, der kodes; atlaset efterprøver ikke effekten eller anbefaler anvendelsen.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0102",
+    "x_indgang": 30,
+    "x_gruppe": 1,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på frygt, forebyggelse, fjernelse. Mødet udspringer af et insektproblem. Rådenes virkning og sikkerhed er ikke vurderet i atlaset.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0103",
+    "x_indgang": 30,
+    "x_gruppe": 1,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på hverdagsproblem, risikoafklaring, rådgivning. Et beboerspørgsmål er ikke repræsentativt for befolkningens holdninger.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0104",
+    "x_indgang": 59,
+    "x_gruppe": 2,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på krise, værter, undersøgelse. Fakta formidles gennem fortælling og billeder; seeren forventes ikke at være biolog.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0105",
+    "x_indgang": 66,
+    "x_gruppe": 3,
+    "y_biologisk_forhaandsviden": 0,
+    "begrundelse": "Den registrerede indgang lægger især vægt på vært, fortælling, nytte. Målgruppen støttes af seriens børneformidling; episoden er ikke gennemlyttet i denne runde.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0106",
+    "x_indgang": 8,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 2,
+    "begrundelse": "Den registrerede indgang lægger især vægt på data, diagram, systematik. Fuld brug af rapporten vurderes at kræve fagligt begrebskendskab; forsiden kan naturligvis ses uden.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0107",
+    "x_indgang": 8,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 2,
+    "begrundelse": "Den registrerede indgang lægger især vægt på tabeller, levesteder, systematik. Fuld brug af rapporten vurderes at kræve fagligt begrebskendskab; forsiden kan naturligvis ses uden.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0108",
+    "x_indgang": 12,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 2,
+    "begrundelse": "Den registrerede indgang lægger især vægt på forbrugerperspektiv, mad, data. Fuld brug af rapporten vurderes at kræve fagligt begrebskendskab; forsiden kan naturligvis ses uden.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0109",
+    "x_indgang": 9,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 3,
+    "begrundelse": "En videnskabelig undersøgelse og metode er indgangen, selv om mikroskopibillederne har æstetiske kvaliteter.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  },
+  {
+    "case_id": "INS-0110",
+    "x_indgang": 10,
+    "x_gruppe": 0,
+    "y_biologisk_forhaandsviden": 3,
+    "begrundelse": "Viden og holdninger undersøges gennem metode og statistik; fuld læsning vurderes at kræve faglig viden.",
+    "status": "Foreløbig analytisk placering; ikke målt modtagelse",
+    "dato": "2026-10-22"
+  }
+]

@@ -1,0 +1,28 @@
+from pathlib import Path
+from PIL import Image,ImageOps
+import json
+SITE=Path(__file__).resolve().parents[1];ROOT=SITE.parent/'INSEKTATLAS';OUT=SITE/'dist'
+cs=json.loads((ROOT/'01_REGISTER/Cases.json').read_text());ms=json.loads((ROOT/'01_REGISTER/Materialer.json').read_text())
+# X is a reviewed dominant-entry proposal, not sansning minus data.
+xs=[12,10,20,65,80,76,40,88,15,12,82,5,96,94,92,86,95,96,94,78,45,45,48,65,57,62,12,28,20,92,96,97,94,96,94,97,91,97,95,94,70,74,96,94,58,84,96,92,92,95,73,73,54,62,72,40,38,10,18,32,40,62,36,78,70,42,55,92,58,43,50,50,8,74,54,45,12,10,12,14,45,84,84,55,40,50,58,73,95,92,95,92,74,86,68,95,90,88,32,32,26,30,30,59,66,8,8,12,9,10]
+assert len(xs)==len(cs)==110
+special={1:'Navngivning og fund er den primære indgang; foto og lokal opdagelse støtter den.',2:'Indsendelse og artsbestemmelse er bærende; funktionen kræver ikke ekspertviden for at indsende.',6:'En personlig naturfortælling inviterer ind, selv om bogen rummer artsviden.',14:'Forstørrelse, farve og overflade er den umiddelbare indgang; artsviden er ikke nødvendig for at se billederne.',17:'Sprog, metafor og eksistens er indgangen; biologisk forhåndsviden er adskilt fra litterær fordybelse.',20:'Byggeriets form og detaljer inviterer ind. Modellerne er også genkendelige insekter.',31:'En menneskeliggjort figur og fortælling er indgangen, ikke sikker artsbestemmelse.',45:'Spil og indsamling kombinerer fortælling med navngivning; derfor ligger kilden mellem indgangene.',47:'Den litterære forvandling og fremmedhed er indgangen; præcis art er ikke et krav.',60:'Placeringen bygger på bibliotekets bogbeskrivelse; det rigtige danske bogomslag mangler stadig.',73:'Vurderingen gælder faglig brug af samlingen. Den er ikke en påstand om almindelige museumsbesøgendes adgangskrav.',74:'Smagning, illustration og udfordring inviterer ind; historisk hæfte, ikke dokumentation for et aktuelt menukort.',81:'Kampagnen kombinerer viden om tilbagegang med bekymring og opfordring til handling.',86:'Systematisk artsopstilling og farver er begge tydelige. Midten betyder to indgange, ikke svag interesse.',93:'Bevarede insekter ordnes systematisk, men komposition og farve er den dominerende invitation.',99:'Produktet inviterer til at genkende og kontrollere et problem. Placeringen siger ikke, at det skaber positiv fascination.',109:'En videnskabelig undersøgelse og metode er indgangen, selv om mikroskopibillederne har æstetiske kvaliteter.',110:'Viden og holdninger undersøges gennem metode og statistik; fuld læsning vurderes at kræve faglig viden.'}
+assets={}
+for m in ms:
+ src=ROOT/m['fil'];image=ImageOps.exif_transpose(Image.open(src)).convert('RGBA');bg=Image.new('RGBA',image.size,(255,255,255,255));bg.alpha_composite(image);image=bg.convert('RGB')
+ name=m['id'].lower()
+ for suffix,size,quality in [('thumb',(144,176),78),('large',(1100,1000),88)]:
+  out=image.copy();out.thumbnail(size);out.save(OUT/'assets'/f'{name}-{suffix}.jpg',quality=quality,optimize=True)
+ assets[m['id']]={'id':m['id'],'thumb':f'assets/{name}-thumb.jpg','large':f'assets/{name}-large.jpg','type':m.get('billedmarkoerer',{}).get('billedtype',m['materialetype']),'description':m['billedbeskrivelse'],'source':m['kildeside'],'original':m['original_billedadresse'],'credit':m.get('ophav','Ikke fastlagt'),'rights':m.get('rettigheder','Ikke afklaret'),'date':m.get('indsamlingsdato',m.get('hentet_utc','')[:10])}
+data=[]
+for i,c in enumerate(cs):
+ a=c['aksevurdering'];k=c['markoerer'];n=i+1;x=xs[i];tier=a['forhaandsviden'];primary=c.get('primaert_materiale_id',c['materiale_ids'][0]);images=[assets[mid] for mid in [primary]+[mid for mid in c['materiale_ids'] if mid!=primary]]
+ d={'id':c['id'],'number':n,'title':c['titel'],'actor':c.get('aktoer',''),'category':c['hovedkategori'],'categories':c['kategorier'],'media':k['medier'],'insects':k['insektgrupper'],'insects_detail':c['insektgrupper'],'other_animals':k['andre_dyr'],'life_stages':k['livsstadier'],'forms':k['fremstillingsform'],'roles':k['insektets_rolle'],'feelings':k['inviteret_foelelse'],'devices':k['fascinationsgreb'],'actions':k['invitation_til_handling'],'audience':k['maalgruppe'],'participation':k['aktiv_deltagelse'],'meeting':k['moedesituation'],'time':k['tidsindsats'],'access':k['adgangsforhold'],'field_status':k['feltstatus'],'taxonomic_note':k['taxonomisk_forbehold'],'basis':c['kildegrundlag'],'note':k['vurderingsnote'],'source':c['kilde_url'],'source_type':c.get('kildetype',''),'geography':c.get('geografi',''),'year':c.get('aarsoplysning'),'family':c.get('moderprojekt_id'),'work_reviewed':c.get('originalvaerk_gennemgaaet',False),'image_status':c['billedstatus'],'images':images,'x':x,'x_zone':min(4,x//20),'knowledge':tier,'axis_reason':special.get(n,f'Den registrerede indgang lægger især vægt på {", ".join(c["foreloebige_greb"]).lower()}. '+k['vurderingsnote'])}
+ data.append(d)
+(SITE/'source-data/cases.da.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+import subprocess,sys
+subprocess.run([sys.executable,str(SITE/'scripts/translate-atlas.py')],check=True)
+placements=[{'case_id':d['id'],'x_indgang':d['x'],'x_gruppe':d['x_zone'],'y_biologisk_forhaandsviden':d['knowledge'],'begrundelse':d['axis_reason'],'status':'Foreløbig analytisk placering; ikke målt modtagelse','dato':'2026-10-22'} for d in data]
+(SITE/'source-data/xy-placeringer.json').write_text(json.dumps(placements,ensure_ascii=False,indent=2)+'\n')
+(ROOT/'01_REGISTER/XY_placeringer_2026-10-22.json').write_text(json.dumps(placements,ensure_ascii=False,indent=2)+'\n')
+print(json.dumps({'sources':len(data),'images':len(assets),'tiers':{str(t):sum(d['knowledge']==t for d in data) for t in range(4)},'zones':{str(t):sum(d['x_zone']==t for d in data) for t in range(5)}}))

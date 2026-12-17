@@ -4,6 +4,7 @@ const data=window.ATLAS_DATA,$=id=>document.getElementById(id),atlas=$('atlas'),
 const assessments=window.ATLAS_ENTRY_ASSESSMENTS,effortLabels=['Low','Light','Moderate','Substantial','High','Very high'];
 const entry=['NO PRIOR KNOWLEDGE REQUIRED','LITTLE PRIOR KNOWLEDGE','SUBJECT KNOWLEDGE','SPECIALIST'],participation=['Watch, read or listen','Choose, navigate or compare','Create, build or record','Sustained or organised participation'];
 const buttons=new Map(),byId=new Map(data.map(d=>[d.id,d])),chosen={media:new Set(),insect:new Set(),mood:new Set(),rhetoric:new Set(),audience:new Set(),level:new Set()},fields={media:'media',insect:'insects',mood:'feelings',rhetoric:'rhetoric',audience:'audience'};
+const audienceCopies=new Map();
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const text=v=>Array.isArray(v)?v.join(' · '):String(v??'Not stated');
 const normalize=s=>String(s).toLocaleLowerCase('en-GB').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\b(butterflies|flies|bees|beetles|mosquitoes|ants|wasps|cicadas|fleas|mantises|leaf insects)\b/g,w=>({butterflies:'butterfly',flies:'fly',bees:'bee',beetles:'beetle',mosquitoes:'mosquito',ants:'ant',wasps:'wasp',cicadas:'cicada',fleas:'flea',mantises:'mantis','leaf insects':'leaf insect'}[w]));
@@ -11,11 +12,11 @@ let zoom=1,fitZoom=1,zoomMode='fit',layoutMode='x';
 let axisFraction=.82,active=null,pinned=false,showTimer,openMenu=null,suppressFocus=false,gesture=null,moved=false,layoutFrame=0;
 const levelDefinitions=['Looking, watching or listening without needing to produce a response.', 'Short reading, guided viewing or a straightforward action requiring some attention.', 'Directed searching, comparison, planning or sustained explanatory reading.', 'Making, recording, playing or close interpretive reading through a sequence of actions.', 'Organised, repeated or practical participation involving preparation or follow-through.', 'Working with specialist specimens, technical terminology, research methods or detailed scientific comparisons.'];
 const pointers=new Map();
-let hoveredEntry=null,hoverLeaveTimer;
+let hoveredEntry=null,hoveredAudienceGroup=null,hoverLeaveTimer;
 const levelValue=d=>assessments[d.id].effort+' — '+effortLabels[assessments[d.id].effort-1]+' effort';
 const filterValues=(d,kind)=>kind==='level'?[levelValue(d)]:d[fields[kind]];
-function setEntryHover(id){clearTimeout(hoverLeaveTimer);if(hoveredEntry===id)return;hoveredEntry=id;layout();}
-function endEntryHover(){clearTimeout(hoverLeaveTimer);if(hoveredEntry){hoveredEntry=null;layout();}}
+function setEntryHover(id,group=null){clearTimeout(hoverLeaveTimer);if(hoveredEntry===id&&hoveredAudienceGroup===group)return;hoveredEntry=id;hoveredAudienceGroup=group;layout();}
+function endEntryHover(){clearTimeout(hoverLeaveTimer);if(hoveredEntry){hoveredEntry=null;hoveredAudienceGroup=null;layout();}}
 
 const findings=window.ATLAS_FINDINGS;
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -54,23 +55,32 @@ document.querySelectorAll('[data-clear]').forEach(b=>b.addEventListener('click',
 $('search').addEventListener('input',filter);
 $('clear-all').addEventListener('click',()=>{$('search').value='';for(const kind of Object.keys(chosen)){chosen[kind].clear();document.querySelectorAll(`input[data-filter="${kind}"]`).forEach(e=>e.checked=false);}filter();});
 function matchesSearch(d,query){const hay=normalize([d.id,d.title,d.original_title,d.actor,...d.media,...d.insects,...d.insects_detail,...d.categories,...d.devices,...d.rhetoric,...d.audience].join(' '));return ['bee','beetle','butterfly','fly','ant','wasp','mosquito','cicada','flea','mantis','silverfish','leaf insect'].includes(query)?new RegExp('\\b'+query+'\\b').test(hay):hay.includes(query);}
-function filter(){endEntryHover();close();const query=normalize($('search').value.trim());let n=0;for(const d of data){const visible=Object.keys(chosen).every(k=>!chosen[k].size||filterValues(d,k).some(v=>chosen[k].has(v)))&&(!query||matchesSearch(d,query));buttons.get(d.id).hidden=!visible;if(visible)n++;}for(const kind of Object.keys(chosen))$(kind+'-toggle').classList.toggle('is-selected',chosen[kind].size>0);$('search-toggle').classList.toggle('is-selected',Boolean(query));$('source-count').textContent=n+' of '+data.length+' sources';$('no-results').hidden=n>0;layout();}
+function filter(){endEntryHover();close();const query=normalize($('search').value.trim());let n=0;for(const d of data){const visible=Object.keys(chosen).every(k=>!chosen[k].size||filterValues(d,k).some(v=>chosen[k].has(v)))&&(!query||matchesSearch(d,query));buttons.get(d.id).hidden=!visible;if(visible)n++;}syncAudienceCopies();for(const kind of Object.keys(chosen))$(kind+'-toggle').classList.toggle('is-selected',chosen[kind].size>0);$('search-toggle').classList.toggle('is-selected',Boolean(query));$('source-count').textContent=n+' of '+data.length+' sources';$('no-results').hidden=n>0;layout();}
 for(const d of data){
  const b=document.createElement('button');b.type='button';b.className='source-thumb';b.dataset.id=d.id;b.setAttribute('aria-describedby','entry-hover-tooltip');b.dataset.effort=assessments[d.id].effort;b.setAttribute('aria-label',d.id+' · '+d.title);b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-expanded','false');
  const img=document.createElement('img');img.src=d.images[0].thumb;img.alt='';img.draggable=false;img.width=144;img.height=176;b.append(img);sources.append(b);buttons.set(d.id,b);
- b.addEventListener('pointerenter',e=>{if(e.pointerType==='touch'||active)return;img.src=d.images[0].large;setEntryHover(d.id);});
+ b.addEventListener('pointerenter',e=>{if(e.pointerType==='touch'||active)return;img.src=d.images[0].large;setEntryHover(d.id,layoutMode==='audience'?audienceGroup(d)[0]:null);});
  b.addEventListener('pointerleave',()=>{hoverLeaveTimer=setTimeout(()=>setEntryHover(null),100);});
- b.addEventListener('focus',()=>{if(!active){img.src=d.images[0].large;setEntryHover(d.id);}});
+ b.addEventListener('focus',()=>{if(!active){img.src=d.images[0].large;setEntryHover(d.id,layoutMode==='audience'?audienceGroup(d)[0]:null);}});
  b.addEventListener('blur',()=>{hoverLeaveTimer=setTimeout(()=>setEntryHover(null),100);});
  b.addEventListener('click',e=>{if(!moved){closeMenus();show(d.id,true);if(e.detail===0)panel.focus({preventScroll:true});}});
 }
 atlas.addEventListener('scroll',()=>{if(hoveredEntry)endEntryHover();},{passive:true});
 const axis=$('axis-x');
 const audienceGroups=['Children','Families','Nature enthusiasts','General public','Other audiences'];
-const audienceGroup=d=>audienceGroups.find(group=>group!=='Other audiences'&&d.audience.includes(group))||'Other audiences';
-$('audience-guides').innerHTML=audienceGroups.map((group,i)=>`<div class="audience-band" style="top:${i*20}%;height:20%"><span>${group.toUpperCase()}</span></div>`).join('');
+const audienceGroup=d=>{const groups=audienceGroups.slice(0,-1).filter(group=>d.audience.includes(group));return groups.length?groups:['Other audiences'];};
+for(const d of data){for(const group of audienceGroup(d).slice(1)){
+ const b=buttons.get(d.id).cloneNode(true);b.dataset.audienceGroup=group;b.setAttribute('aria-label',d.id+' · '+d.title+' · '+group);b.hidden=true;sources.append(b);audienceCopies.set(d.id+'|'+group,b);
+ b.addEventListener('pointerenter',e=>{if(e.pointerType==='touch'||active)return;b.querySelector('img').src=d.images[0].large;setEntryHover(d.id,group);});
+ b.addEventListener('pointerleave',()=>{hoverLeaveTimer=setTimeout(()=>setEntryHover(null),100);});
+ b.addEventListener('focus',()=>{if(!active){b.querySelector('img').src=d.images[0].large;setEntryHover(d.id,group);}});
+ b.addEventListener('blur',()=>{hoverLeaveTimer=setTimeout(()=>setEntryHover(null),100);});
+ b.addEventListener('click',e=>{if(!moved){closeMenus();show(d.id,true);if(e.detail===0)panel.focus({preventScroll:true});}});
+}}
+function syncAudienceCopies(){for(const [key,b] of audienceCopies){const id=key.split('|')[0];b.hidden=layoutMode!=='audience'||buttons.get(id).hidden;}}
+$('audience-guides').innerHTML=audienceGroups.map((group,i)=>`<div class="audience-band" style="top:${i*20}%;height:20%"><span>${group.toUpperCase()} · ${data.filter(d=>audienceGroup(d).includes(group)).length}</span></div>`).join('');
 $('xy-guides').innerHTML=[3,2,1,0].map((level,i)=>`<div class="xy-guide" style="top:${10+i*22}%"><span>${entry[level]}</span></div>`).join('');
-function setLayoutMode(mode){endEntryHover();close();closeMenus();layoutMode=mode;zoomMode='fit';zoom=1;atlas.scrollLeft=0;document.body.classList.toggle('layout-xy',mode==='xy');document.body.classList.toggle('layout-audience',mode==='audience');$('axis-y').hidden=mode!=='xy';$('xy-guides').hidden=mode!=='xy';$('audience-guides').hidden=mode!=='audience';axis.hidden=mode==='audience';for(const name of ['x','xy','audience'])$('layout-'+name).setAttribute('aria-pressed',String(mode===name));atlas.setAttribute('aria-label',mode==='audience'?'Insect atlas grouped into horizontal audience bands. Horizontal position has no meaning.':mode==='xy'?'Insect atlas. Horizontal: interpreted primary intention. Vertical: prior biological knowledge required.':'Insect atlas. One horizontal axis ordered by interpreted primary intention.');layout();}
+function setLayoutMode(mode){endEntryHover();close();closeMenus();layoutMode=mode;zoomMode='fit';zoom=1;atlas.scrollLeft=0;document.body.classList.toggle('layout-xy',mode==='xy');document.body.classList.toggle('layout-audience',mode==='audience');$('axis-y').hidden=mode!=='xy';$('xy-guides').hidden=mode!=='xy';$('audience-guides').hidden=mode!=='audience';axis.hidden=mode==='audience';for(const name of ['x','xy','audience'])$('layout-'+name).setAttribute('aria-pressed',String(mode===name));atlas.setAttribute('aria-label',mode==='audience'?'Insect atlas grouped into horizontal audience bands. Entries can appear in more than one band when audience tags overlap. Horizontal position has no meaning.':mode==='xy'?'Insect atlas. Horizontal: interpreted primary intention. Vertical: prior biological knowledge required.':'Insect atlas. One horizontal axis ordered by interpreted primary intention.');syncAudienceCopies();layout();}
 $('layout-x').addEventListener('click',()=>setLayoutMode('x'));
 $('layout-xy').addEventListener('click',()=>setLayoutMode('xy'));
 $('layout-audience').addEventListener('click',()=>setLayoutMode('audience'));
@@ -93,14 +103,15 @@ function layout(){
  fitZoom=Math.min(1,(viewport-2)/positions.width);
  if(zoomMode==='fit')zoom=fitZoom;else zoom=Math.max(fitZoom,Math.min(3,zoom));
  let displayEntries=positions.entries.map(p=>({...p,x:p.x*zoom,height:p.height*zoom,width:p.width*zoom}));
- const expansion=layoutMode!=='x'?{entries:displayEntries.map(p=>p.id===hoveredEntry?{...p,width:p.width*Math.max(1,Math.min(180,height*.3)/p.height),height:Math.max(p.height,Math.min(180,height*.3))}:p),extraWidth:0}:window.ATLAS_AXIS_LAYOUT.expandHoveredEntry(displayEntries,hoveredEntry,180,Math.max(70,baseline-16));displayEntries=expansion.entries;
+ const isHovered=p=>p.id===hoveredEntry&&(layoutMode!=='audience'||p.audienceGroup===hoveredAudienceGroup);
+ const expansion=layoutMode!=='x'?{entries:displayEntries.map(p=>isHovered(p)?{...p,width:p.width*Math.max(1,Math.min(180,height*.3)/p.height),height:Math.max(p.height,Math.min(180,height*.3))}:p),extraWidth:0}:window.ATLAS_AXIS_LAYOUT.expandHoveredEntry(displayEntries,hoveredEntry,180,Math.max(70,baseline-16));displayEntries=expansion.entries;
  world.style.width=Math.max(viewport,positions.width*zoom+expansion.extraWidth)+'px';
- buttons.forEach((b,id)=>b.classList.toggle('is-expanded',id===hoveredEntry));
+ buttons.forEach((b,id)=>b.classList.toggle('is-expanded',id===hoveredEntry&&(layoutMode!=='audience'||audienceGroup(byId.get(id))[0]===hoveredAudienceGroup)));audienceCopies.forEach((b,key)=>b.classList.toggle('is-expanded',layoutMode==='audience'&&key===hoveredEntry+'|'+hoveredAudienceGroup));
  $('zoom-level').textContent=(zoomMode==='fit'?'FIT · ':'')+Math.round(zoom*100)+'%';$('zoom-fit').setAttribute('aria-pressed',String(zoomMode==='fit'));$('zoom-out').disabled=zoom<=fitZoom*1.001;$('zoom-in').disabled=zoom>=3;
  $('axis-y').style.left=Math.max(viewport,positions.width*zoom)/2+'px';axis.style.top=baseline+'px';axis.setAttribute('aria-valuenow',Math.round(axisFraction*100));
- for(const p of displayEntries){const b=buttons.get(p.id);Object.assign(b.style,{left:p.x+'px',top:(layoutMode!=='x'?Math.max(12,Math.min(height-p.height-8,p.y)):baseline-p.height)+'px',width:p.width+'px',height:p.height+'px'});}
+ for(const p of displayEntries){const b=layoutMode==='audience'&&p.audienceGroup!==audienceGroup(byId.get(p.id))[0]?audienceCopies.get(p.id+'|'+p.audienceGroup):buttons.get(p.id);Object.assign(b.style,{left:p.x+'px',top:(layoutMode!=='x'?Math.max(12,Math.min(height-p.height-8,p.y)):baseline-p.height)+'px',width:p.width+'px',height:p.height+'px'});}
  $('axis-visible-count').textContent=[...buttons.values()].filter(b=>!b.hidden).length+' / '+data.length+' entries';
- const tooltip=$('entry-hover-tooltip'),hoverPosition=displayEntries.find(p=>p.id===hoveredEntry);
+ const tooltip=$('entry-hover-tooltip'),hoverPosition=displayEntries.find(isHovered);
  tooltip.hidden=!hoverPosition;
  if(hoverPosition){const d=byId.get(hoveredEntry),level=assessments[hoveredEntry].effort,bounds=atlas.getBoundingClientRect();
  tooltip.innerHTML=`<span class="entry-tooltip-label">ENTRY LEVEL ${level}/6 — ${esc(effortLabels[level-1])}</span><p>${esc(d.id)} · ${esc(d.title)}</p><p>${esc(levelDefinitions[level-1])}</p>`;
